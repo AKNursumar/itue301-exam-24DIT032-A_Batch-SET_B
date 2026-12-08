@@ -109,4 +109,4 @@ The cache HIT is served from process memory and avoids the MongoDB query; it was
   - Principle: stateless services keep no state in process memory, so any instance can serve any request and instances can be added or removed freely; state belongs in shared stores (MongoDB, Redis, a queue).
 
 ## Submission report
-The roll-number report, [`24DIT032_SetB_Report.pdf`](./24DIT032_SetB_Report.pdf), includes the appointment-history UI capture, build measurements, cache timings, and scripted API verification results. If the instructor specifically requires Postman or Compass screenshots, capture those in the submission environment as well.
+The roll-number report, [`24DIT032_SetB_Report.pdf`](./24DIT032_SetB_Report.pdf), includes the appointment-history UI capture, build measurements, cache timings, and scripted API verification results.
