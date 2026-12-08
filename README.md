@@ -69,11 +69,5 @@ The cache HIT is served from process memory and avoids the MongoDB query; it was
 - **Slot clashes** are guarded by a unique partial MongoDB index on `{doctorId, date, timeSlot}` for non-cancelled appointments. It prevents concurrent bookings across instances; duplicate-key conflicts return HTTP 409, and cancellation releases the slot.
 - Principle: stateless services keep no state in process memory, so any instance can serve any request and instances can be added or removed freely; state belongs in shared stores (MongoDB, Redis, a queue).
 
-## Screenshots for the PDF report (`[RollNo]_SetB_Report.pdf`)
-1. MyAppointmentsPage with status badges and both filters
-2. Postman: POST /appointments -> 201
-3. Postman: 409 for the double-booked slot
-4. `npm run build` output (DoctorPanel chunk) + Network tab under Slow 3G
-5. Postman headers: `X-Cache: MISS` then `HIT`
-6. Console log: POST response logged before `[REMINDER] done`
-7. Compass/Atlas showing a saved Appointment document
+## Submission report
+The roll-number report, [`24DIT032_SetB_Report.pdf`](./24DIT032_SetB_Report.pdf), includes the appointment-history UI capture, build measurements, cache timings, and scripted API verification results. If the instructor specifically requires Postman or Compass screenshots, capture those in the submission environment as well.
