@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const { TIME_SLOTS, VISIT_TYPES } = require('../constants');
 const { normalizeDate, todayUTC } = require('../utils/date');
 
@@ -7,10 +8,10 @@ module.exports = function validateAppointment(req, res, next) {
   const visitType = (req.body && req.body.visitType) || 'in-person';
   const errors = [];
 
-  if (typeof doctorId !== 'string' || !/^[a-f\d]{24}$/i.test(doctorId)) {
+  if (typeof doctorId !== 'string' || !mongoose.isValidObjectId(doctorId) || !/^[a-f\d]{24}$/i.test(doctorId)) {
     errors.push('doctorId must be a valid ObjectId');
   }
-  const d = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? normalizeDate(date) : null;
+  const d = normalizeDate(date);
   if (!d) errors.push('date must be a valid date');
   else if (d < todayUTC()) errors.push('date cannot be in the past');
   if (!TIME_SLOTS.includes(timeSlot)) errors.push(`timeSlot must be one of: ${TIME_SLOTS.join(', ')}`);

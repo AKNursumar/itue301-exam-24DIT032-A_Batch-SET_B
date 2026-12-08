@@ -22,7 +22,7 @@ export default function MyAppointmentsPage() {
       setAppointments(data.appointments);
     } catch (requestError) {
       if (requestError.status === 401) logout();
-      else setError(requestError.message || 'Unable to load your appointments.');
+      else setError('Unable to load your appointments. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -32,14 +32,14 @@ export default function MyAppointmentsPage() {
     loadAppointments();
   }, [loadAppointments]);
 
-  const handleCancel = async (id) => {
-    const appointment = appointments.find((item) => item._id === id);
+  const handleCancel = async (appointmentNo) => {
+    const appointment = appointments.find((item) => item.appointmentNo === appointmentNo);
     if (!appointment || !window.confirm(`Cancel appointment ${appointment.appointmentNo}?`)) return;
-    setCancellingId(id);
+    setCancellingId(appointment._id);
     setError('');
     try {
-      const data = await api(`/appointments/${id}/cancel`, { method: 'PATCH', token });
-      setAppointments((current) => current.map((item) => item._id === id ? { ...item, ...data.appointment } : item));
+      const data = await api(`/appointments/${appointment._id}/cancel`, { method: 'PATCH', token });
+      setAppointments((current) => current.map((item) => item._id === appointment._id ? { ...item, ...data.appointment } : item));
     } catch (requestError) {
       if (requestError.status === 401) logout();
       else setError(requestError.message || 'Unable to cancel this appointment.');
@@ -95,7 +95,6 @@ export default function MyAppointmentsPage() {
           {visible.map((appointment) => (
             <AppointmentCard
               key={appointment._id}
-              id={appointment._id}
               appointmentNo={appointment.appointmentNo}
               doctorName={appointment.doctorId?.name || 'Your specialist'}
               date={appointment.date}

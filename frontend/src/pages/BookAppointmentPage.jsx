@@ -116,8 +116,8 @@ export default function BookAppointmentPage() {
           </section>
 
           <aside className="fee-card" aria-live="polite">
-            <span className="fee-label">Estimated consultation fee</span>
-            <p className="fee-amount">{payableFee === null ? '₹ —' : `₹${payableFee}`}</p>
+            <span className="fee-label">Payable fee:</span>
+            <p className="fee-amount">{payableFee === null ? '₹___' : `₹${payableFee}`}</p>
             <span className="fee-note">No payment is collected at booking.</span>
             <div className="fee-divider" />
             <div className="fee-detail"><span>Specialist</span><strong>{selected?.name || 'Choose a doctor'}</strong></div>

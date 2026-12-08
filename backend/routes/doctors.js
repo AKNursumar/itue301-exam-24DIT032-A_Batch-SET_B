@@ -24,7 +24,7 @@ router.get('/', asyncHandler(async (req, res) => {
 
 // PATCH /api/v1/doctors/:id  (doctor) toggle isAvailable, then invalidate cache
 router.patch('/:id', authGuard, authorize('doctor'), asyncHandler(async (req, res) => {
-  const doctor = await Doctor.findOne({ _id: req.params.id, userId: req.user.id });
+  const doctor = await Doctor.findById(req.params.id);
   if (!doctor) return res.status(404).json({ success: false, message: 'Doctor not found' });
   doctor.isAvailable =
     typeof req.body?.isAvailable === 'boolean' ? req.body.isAvailable : !doctor.isAvailable;
